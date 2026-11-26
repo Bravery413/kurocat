@@ -10,6 +10,7 @@ import {
 import { catAudio } from './audio';
 import { resolveCustomSkin, type CatSkinConfig, type ResolvedSkin } from './catSkins';
 import { DaFeiYuRenderer, type DaFeiYuLayout } from './dafeiyuRenderer';
+import { typingHandForKey } from './handMap';
 
 export const LOGICAL_W = 420;
 export const LOGICAL_H = 440;
@@ -1458,13 +1459,14 @@ export class KuroCatEngine {
           : 8.4
         : 7.5;
 
+    // Human touch-typing hand map (left ASDF / right JKL); free paw types while the other grips mouse.
+    const fallbackLeft = screenKeyCol < splitCol;
+    const preferredHand = activelyMousing
+      ? 'right' // left paw currently grips the mouse in this layout
+      : typingHandForKey(spec.id, fallbackLeft);
+    chosen = preferredHand === 'left' ? this.leftPaw : this.rightPaw;
+
     if (spec.id === 'space') {
-      if (activelyMousing) {
-        chosen = this.rightPaw;
-      } else {
-        this.lastSpacePaw = this.lastSpacePaw === 'left' ? 'right' : 'left';
-        chosen = this.lastSpacePaw === 'left' ? this.leftPaw : this.rightPaw;
-      }
       const spaceU = isCatFacing
         ? chosen.side === 'left'
           ? spec.uStart + spec.uWidth * 0.68
@@ -1474,12 +1476,6 @@ export class KuroCatEngine {
           : spec.uStart + spec.uWidth * 0.68;
       const rY = spec.rowY ?? spec.row;
       targetPoint = this.projectKeyboardPoint(spaceU, rY + 0.50);
-    } else if (activelyMousing) {
-      chosen = this.rightPaw;
-    } else if (screenKeyCol < splitCol) {
-      chosen = this.leftPaw;
-    } else {
-      chosen = this.rightPaw;
     }
 
     const sideSign = chosen.side === 'left' ? -1 : 1;

@@ -9,6 +9,7 @@ import type { KeyboardLayoutId } from './keyboardLayout';
 import type { KeyboardOrientation, TailKeyMode } from './catEngine';
 import { DEFAULT_TAIL_KEY_IDS } from './catEngine';
 import { catAudio } from './audio';
+import { typingHandForKey } from './handMap';
 import {
   FurShaderSystem,
   resolveFurPalette3D,
@@ -2124,8 +2125,11 @@ export class KuroCatEngine3D {
     }
 
     const mousingNow = this.isMousing();
-    const isLeftSideScreen = k.x < 0.05;
-    const pawKey: 'L' | 'R' = mousingNow ? 'R' : isLeftSideScreen ? 'L' : 'R';
+    // Human touch-typing hand map; while mousing the free (right) paw types.
+    const preferred = mousingNow
+      ? 'right'
+      : typingHandForKey(k.spec.id, k.x < 0.05);
+    const pawKey: 'L' | 'R' = preferred === 'left' ? 'L' : 'R';
     const paw = this.paws[pawKey];
     paw.from.copy(paw.pos);
     paw.keyId = k.spec.id;

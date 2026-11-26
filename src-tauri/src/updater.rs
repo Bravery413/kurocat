@@ -3,9 +3,10 @@ use std::path::PathBuf;
 use std::sync::{Mutex, OnceLock};
 use tauri::{AppHandle, Emitter};
 
-const QIANYI_API_LATEST: &str = "https://qianyi.one/kurocat/releases/latest.json";
-const REPO_API_LATEST: &str = "https://api.github.com/repos/qianyiai/kurocat/releases/latest";
-const REPO_RELEASES_PAGE: &str = "https://github.com/qianyiai/kurocat/releases/latest";
+// Fork build (hand-typing): do not auto-update from upstream official releases.
+const QIANYI_API_LATEST: &str = "https://api.github.com/repos/Bravery413/kurocat/releases/latest";
+const REPO_API_LATEST: &str = "https://api.github.com/repos/Bravery413/kurocat/releases/latest";
+const REPO_RELEASES_PAGE: &str = "https://github.com/Bravery413/kurocat/releases/latest";
 
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 

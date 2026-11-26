@@ -149,7 +149,7 @@ let settings: AppSettings = {
   keyboardLayout: '65',
   keyboardOrientation: 'cat',
   privacyPasswordGuard: true,
-  tailKeyMode: 'smart',
+  tailKeyMode: 'off',
   tailKeyIds: [...DEFAULT_TAIL_KEY_IDS],
   renderMode: '3d',
   collarColor: 'none',
